@@ -16,3 +16,8 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 ### Domain docs
 
 Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Git rules
+
+- Never commit as Claude. Commits use the repo owner's configured git identity.
+- No `Co-Authored-By`, `Claude-Session` or other AI attribution lines in commit messages or PR descriptions.
