@@ -45,6 +45,7 @@ markor	net.gsantner.markor
 notally	com.omgodse.notally
 joplin	net.cozic.joplin
 fossify-notes	org.fossify.notes
+quillpad	io.github.quillpad
 molly	im.molly.app
 signal	org.thoughtcrime.securesms
 briar	org.briarproject.briar.android
@@ -70,6 +71,7 @@ netguard	eu.faircode.netguard
 blokada	org.blokada.fdroid
 exodus	org.eu.exodus_privacy.exodusprivacy
 appverifier	dev.soupslurpr.appverifier
+pcapdroid	com.emanuelef.remote_capture
 vlc	org.videolan.vlc
 mpv	is.xyz.mpv
 newpipe	org.schabi.newpipe
@@ -86,6 +88,7 @@ syncthing	com.github.catfriend1.syncthingandroid
 nextcloud	com.nextcloud.client
 davx5	at.bitfire.davdroid
 icsx5	at.bitfire.icsdroid
+kdeconnect	org.kde.kdeconnect_tp
 lawnchair	app.lawnchair
 olauncher	app.olauncher
 kvaesitso	de.mm20.launcher2.release
@@ -96,3 +99,4 @@ shelter	net.typeblog.shelter
 cryptomator	org.cryptomator
 gadgetbridge	nodomain.freeyourgadget.gadgetbridge
 tusky	com.keylesspalace.tusky
+scrambled-exif	com.jarsilio.android.scrambledeggsif
