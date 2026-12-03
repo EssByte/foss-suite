@@ -17,6 +17,8 @@ data class FDroidVersion(
     val signers: Set<String>,
     /** False for versions in a release channel such as beta. */
     val stable: Boolean,
+    /** When the repo added this version, in epoch milliseconds; 0 if the index does not say. */
+    val added: Long = 0L,
 )
 
 data class IndexData(val timestamp: Long, val packages: Map<String, List<FDroidVersion>>) {
@@ -82,6 +84,7 @@ object IndexReader {
         var versionName = ""
         var signers: Set<String> = emptySet()
         var stable = true
+        var added = 0L
         r.beginObject()
         while (r.hasNext()) {
             when (r.nextName()) {
@@ -110,6 +113,7 @@ object IndexReader {
                     r.endObject()
                 }
                 "releaseChannels" -> stable = isEmptyList(r)
+                "added" -> added = long(r).coerceAtLeast(0L)
                 else -> r.skipValue()
             }
         }
@@ -120,7 +124,7 @@ object IndexReader {
         if (name == null || hash == null || size <= 0 || code < 0) return null
         // The file name ends up in a URL and a file path: accept only plain repo-relative APK names.
         if (!FILE_NAME.matches(name)) return null
-        return FDroidVersion(code, versionName, name, normalizeHex(hash), size, signers.map(::normalizeHex).toSet(), stable)
+        return FDroidVersion(code, versionName, name, normalizeHex(hash), size, signers.map(::normalizeHex).toSet(), stable, added)
     }
 
     private fun readSigner(r: JsonReader): Set<String> {

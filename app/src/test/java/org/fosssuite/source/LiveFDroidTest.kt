@@ -75,4 +75,23 @@ class LiveFDroidTest {
         assertTrue("Catalog problems:\n" + problems.joinToString("\n"), problems.isEmpty())
         assertEquals(wanted.size, wanted.keys.count { data.latestStable(it) != null })
     }
+
+    /** Informational: reports which app-list candidates exist on main F-Droid. Never fails the build. */
+    @Test fun candidatesProbe() {
+        assumeTrue("FOSS_LIVE not set", System.getenv("FOSS_LIVE") == "1")
+        val rows = File("../tools/candidates.tsv").readLines().filter { it.isNotBlank() && !it.startsWith("#") }
+            .map { it.split('\t') }.associate { it[1] to it[0] }
+        val repo = FDroidRepoClient(OkHttpClient(), FDroidRepo.BASE_URL, tmp.newFolder(), EntryJarVerifier(FDroidRepo.PINNED_SIGNERS), Memory())
+        val data = repo.load(rows.keys)
+        val fmt = java.text.SimpleDateFormat("yyyy-MM-dd").apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+        for ((pkg, id) in rows) {
+            val all = data.packages[pkg]
+            val v = data.latestStable(pkg)
+            when {
+                all == null -> println("PROBE ABSENT $id $pkg")
+                v == null -> println("PROBE NOSTABLE $id $pkg")
+                else -> println("PROBE OK $id $pkg v${v.versionName} added=${if (v.added > 0) fmt.format(java.util.Date(v.added)) else "?"} signer=${v.signers.joinToString(",").take(16)}")
+            }
+        }
+    }
 }

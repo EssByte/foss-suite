@@ -80,11 +80,6 @@
     "order": 15
   },
   {
-    "id": "vpn",
-    "name": "VPN",
-    "order": 16
-  },
-  {
     "id": "video",
     "name": "Video & streaming",
     "order": 17
@@ -98,10 +93,5 @@
     "id": "weather",
     "name": "Weather",
     "order": 19
-  },
-  {
-    "id": "sync",
-    "name": "File sync",
-    "order": 20
   }
 ]

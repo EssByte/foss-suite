@@ -1,19 +1,5 @@
 [
   {
-    "id": "molly",
-    "name": "Molly",
-    "category": "messenger",
-    "license": "AGPL-3.0",
-    "summary": "Hardened Signal client, FOSS builds, UnifiedPush.",
-    "packageName": "im.molly.app",
-    "source": {
-      "type": "fdroid",
-      "repo": "fdroid",
-      "packageName": "im.molly.app"
-    },
-    "verified": false
-  },
-  {
     "id": "briar",
     "name": "Briar",
     "category": "messenger",
