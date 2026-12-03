@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import org.fosssuite.catalog.CatalogRepository
 import org.fosssuite.catalog.SelectionPlanner
+import org.fosssuite.install.ApkSignatures
 import org.fosssuite.install.InstallOutcome
 import org.fosssuite.install.Installer
 import org.fosssuite.install.PackageInstallerBackend
@@ -19,8 +20,13 @@ import org.fosssuite.model.Catalog
 import org.fosssuite.model.RomProfile
 import org.fosssuite.rom.RomDetector
 import org.fosssuite.source.Downloader
+import org.fosssuite.source.EntryJarVerifier
+import org.fosssuite.source.FDroidRepo
+import org.fosssuite.source.FDroidRepoClient
 import org.fosssuite.source.FDroidResolver
 import org.fosssuite.source.GitHubResolver
+import org.fosssuite.source.SharedPrefsFreshnessStore
+import org.fosssuite.source.SignerPolicy
 import org.fosssuite.source.SourceResolver
 import java.io.File
 
@@ -62,8 +68,25 @@ data class UiState(
 class SuiteViewModel(application: Application) : AndroidViewModel(application) {
     private val pm = application.packageManager
     private val client = OkHttpClient()
-    private val resolvers: Map<String, SourceResolver> =
-        mapOf("fdroid" to FDroidResolver(client), "github" to GitHubResolver(client))
+    private val catalogForSources = CatalogRepository(application).load()
+    private val resolvers: Map<String, SourceResolver> = mapOf(
+        "fdroid" to FDroidResolver(
+            repo = FDroidRepoClient(
+                http = client,
+                baseUrl = FDroidRepo.BASE_URL,
+                workDir = File(application.cacheDir, "fdroid"),
+                verifier = EntryJarVerifier(FDroidRepo.PINNED_SIGNERS),
+                freshness = SharedPrefsFreshnessStore(application),
+            ),
+            baseUrl = FDroidRepo.BASE_URL,
+            wanted = catalogForSources.apps
+                .filter { it.source.type == "fdroid" }
+                .map { it.source.packageName ?: it.packageName }
+                .toSet(),
+        ),
+        "github" to GitHubResolver(client),
+    )
+    private val signatures = ApkSignatures(pm)
     private val downloader = Downloader(client, File(application.cacheDir, "apks"))
     private val installer: Installer = PackageInstallerBackend(application)
 
@@ -143,9 +166,14 @@ class SuiteViewModel(application: Application) : AndroidViewModel(application) {
             val apk = resolver.resolve(app)
             update { it.copy(status = JobStatus.Downloading) }
             val file = downloader.download(apk) { p -> update { it.copy(progress = p) } }
-            update { it.copy(status = JobStatus.Installing, progress = 1f) }
-            val outcome = installer.install(file, app.packageName)
-            file.delete()
+            val outcome = try {
+                // Hash and size were checked while downloading. Now check who signed the APK.
+                SignerPolicy.verify(signatures.signerSha256s(file), apk.signers)
+                update { it.copy(status = JobStatus.Installing, progress = 1f) }
+                installer.install(file, app.packageName)
+            } finally {
+                file.delete()
+            }
             update {
                 when (outcome) {
                     InstallOutcome.Success -> it.copy(status = JobStatus.Done)

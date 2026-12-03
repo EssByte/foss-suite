@@ -31,6 +31,10 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
 
+    testOptions {
+        unitTests.all { it.testLogging { showStandardStreams = true } }
+    }
+
     // Reproducible builds matter for F-Droid inclusion: no dependency metadata blobs.
     dependenciesInfo {
         includeInApk = false
@@ -53,6 +57,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // Streaming JSON reader for the large F-Droid index (reads tens of MB without building a tree).
+    implementation("com.google.code.gson:gson:2.11.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
 }

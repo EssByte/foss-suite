@@ -27,6 +27,11 @@ data class AppEntry(
     val summary: String,
     val packageName: String,
     val source: Source,
+    /**
+     * SHA-256 fingerprints of the certificate(s) allowed to sign this app. Required for sources that
+     * do not publish signers themselves (GitHub). F-Droid apps take theirs from the verified index.
+     */
+    val signer: List<String> = emptyList(),
     /** False until a human has checked the package name and source against the live repo. */
     val verified: Boolean = false,
 )

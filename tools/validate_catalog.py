@@ -31,6 +31,9 @@ for path in sorted(glob.glob(os.path.join(ROOT, "apps", "*.json"))):
         src = a.get("source", {})
         if src.get("type") not in ("fdroid", "github"): err(f"{a.get('id')}: unknown source type")
         if src.get("type") == "github" and not src.get("assetPattern"): err(f"{a.get('id')}: github source needs assetPattern")
+        if src.get("type") == "github" and not a.get("signer"): err(f"{a.get('id')}: github source needs a pinned 'signer' (SHA-256 of the signing certificate)")
+        for fp in a.get("signer", []):
+            if not re.fullmatch(r"[0-9a-fA-F]{64}", fp): err(f"{a.get('id')}: signer '{fp}' is not a 64-digit SHA-256 hex string")
 
 ids = [a["id"] for a in apps]
 for dup in {i for i in ids if ids.count(i) > 1}: err(f"duplicate app id {dup}")
