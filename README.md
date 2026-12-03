@@ -8,6 +8,11 @@ choose one open-source app per category, and Foss Suite downloads and installs t
 - Installs through the standard Android installer: one system confirmation per app. The `Installer`
   interface leaves room for an optional Shizuku backend (one-tap bundles) later.
 
+## License
+
+Foss Suite is free software under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See `LICENSE`.
+Contributions are accepted under the same license.
+
 ## Layout
 
 | Path | What |
