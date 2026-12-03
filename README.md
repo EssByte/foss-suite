@@ -38,21 +38,29 @@ the package name and source against the live repo and flips the flag.
 
 ## Build
 
-No Gradle wrapper is committed yet. With Android SDK and Gradle installed:
+With JDK 17 and the Android SDK (Android Studio installs both):
 
 ```
-gradle wrapper --gradle-version 8.11.1
-./gradlew assembleDebug testDebugUnitTest
+./gradlew testDebugUnitTest assembleDebug
 ```
 
-## Status: scaffold, not yet built or tested
+You do not need Android Studio to try the app. GitHub Actions builds a debug APK on every push:
+open the latest run under **Actions**, download the `foss-suite-debug-apk` artifact, unzip it and
+install `app-debug.apk` on a test phone (allow installs from your file manager or browser).
+The debug APK is signed with a throwaway debug key; it is for testing only.
 
-- **Never compiled.** The authoring environment had no Android SDK. Expect a round of compile fixes,
-  especially around the `@ExperimentalMaterial3ExpressiveApi` calls and pinned dependency versions.
+## Status: builds in CI, never run on a device
+
+- **Compiles and unit tests pass in CI.** Not yet run on any device or emulator, so the UI, ROM
+  detection and the real install flow are untested.
+- **Material 3 Expressive needs an alpha.** The build uses `material3:1.5.0-alpha04`: the Expressive
+  APIs are internal in 1.4.0, and 1.5.0 stable requires `compileSdk 37` and a newer Android Gradle plugin.
 - **Catalog unverified.** Package names were written from memory and F-Droid was unreachable.
   Every entry is `verified: false`. ROM profiles (`roms.json`) are likewise unverified guesses.
 - **Security gap before any release.** The F-Droid resolver gets no APK hash. Hashes must come from
   the signed `index-v2` (checked against a pinned repo fingerprint), and each app's signing
   certificate should be pinned.
+- **Build hardening still to do.** Pin the Gradle wrapper checksum, pin GitHub Actions to commit
+  SHAs, turn on Gradle dependency verification.
 - Needs, in order: Shizuku backend, offline-catalog refresh over the network, app icons, ROM detection
   checked against real devices.
