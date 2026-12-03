@@ -6,6 +6,7 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloatAsState
@@ -39,10 +40,28 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.GppMaybe
+import androidx.compose.material.icons.rounded.InstallMobile
+import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -51,7 +70,6 @@ import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
@@ -66,6 +84,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
@@ -96,8 +115,8 @@ fun SuiteApp(vm: SuiteViewModel = viewModel()) {
         ) { step ->
             when (step) {
                 Step.Welcome -> WelcomeScreen(state.rom.name, vm::start)
-                Step.Bundles -> BundlesScreen(state, vm::toggleBundle, vm::toReview)
-                Step.Review -> ReviewScreen(state, vm::choose, vm::install)
+                Step.Bundles -> BundlesScreen(state, vm::toggleBundle, vm::toReview) { vm.back() }
+                Step.Review -> ReviewScreen(state, vm::choose, vm::install) { vm.back() }
                 Step.Installing -> InstallingScreen(state, vm::finish)
             }
         }
@@ -131,48 +150,89 @@ private fun WelcomeScreen(romName: String, onStart: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Box(
-            Modifier
-                .size(176.dp)
-                .rotate(spin)
-                .clip(MaterialShapes.Cookie9Sided.toShape())
-                .background(MaterialTheme.colorScheme.primaryContainer),
-        )
-        Spacer(Modifier.height(40.dp))
+        Box(Modifier.size(176.dp), contentAlignment = Alignment.Center) {
+            // Only the shape turns; the shield on top stays upright.
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .rotate(spin)
+                    .clip(MaterialShapes.Cookie9Sided.toShape())
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+            )
+            Icon(
+                Icons.Rounded.Shield,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.size(80.dp),
+            )
+        }
+        Spacer(Modifier.height(32.dp))
         Text("Foss Suite", style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
             "Set up your privacy ROM with open-source apps in a few taps.",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.height(8.dp))
-        Text(
+        Spacer(Modifier.height(20.dp))
+        MiniChip(
+            Icons.Rounded.PhoneAndroid,
             "Detected ROM: $romName",
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
+            MaterialTheme.colorScheme.secondaryContainer,
+            MaterialTheme.colorScheme.onSecondaryContainer,
         )
-        Spacer(Modifier.height(40.dp))
+        Spacer(Modifier.height(28.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.fillMaxWidth()) {
+            Feature(Icons.Rounded.Code, "Open source only", "Every app is free software with a clear licence.")
+            Feature(Icons.Rounded.VerifiedUser, "Checked downloads", "Each file is verified by hash and signing key before install.")
+            Feature(Icons.Rounded.TouchApp, "You stay in control", "Android asks you to confirm every install.")
+        }
+        Spacer(Modifier.height(32.dp))
         Button(onClick = onStart, modifier = Modifier.fillMaxWidth().height(56.dp)) {
             Text("Get started", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.width(8.dp))
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
         }
     }
 }
 
 @Composable
-private fun BundlesScreen(state: UiState, onToggle: (String) -> Unit, onContinue: () -> Unit) {
+private fun Feature(icon: ImageVector, title: String, body: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        IconBadge(
+            icon,
+            MaterialTheme.colorScheme.tertiaryContainer,
+            MaterialTheme.colorScheme.onTertiaryContainer,
+            size = 44.dp,
+            iconSize = 22.dp,
+        )
+        Column {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** Back arrow + title block shared by the Bundles and Review screens. */
+@Composable
+private fun ScreenHeader(title: String, subtitle: String, onBack: () -> Unit) {
+    Column(Modifier.padding(start = 8.dp, top = 8.dp, end = 24.dp, bottom = 8.dp)) {
+        IconButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+        }
+        Column(Modifier.padding(start = 16.dp)) {
+            Text(title, style = MaterialTheme.typography.headlineLarge)
+            Spacer(Modifier.height(4.dp))
+            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun BundlesScreen(state: UiState, onToggle: (String) -> Unit, onContinue: () -> Unit, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-        Text(
-            "Choose bundles",
-            style = MaterialTheme.typography.headlineLarge,
-            modifier = Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 8.dp),
-        )
-        Text(
-            "Pick what you need. You can fine-tune every app next.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 24.dp),
-        )
+        ScreenHeader("Choose bundles", "Pick what you need. You can fine-tune every app next.", onBack)
         LazyColumn(
             Modifier.weight(1f),
             contentPadding = PaddingValues(24.dp),
@@ -180,20 +240,52 @@ private fun BundlesScreen(state: UiState, onToggle: (String) -> Unit, onContinue
         ) {
             items(state.catalog.bundles.sortedBy { if (it.id == "base") 0 else 1 }, key = { it.id }) { bundle ->
                 val index = state.catalog.bundles.indexOf(bundle)
+                val selected = bundle.id in state.selectedBundles
                 StaggeredEntrance(index) {
-                    SelectableCard(
-                        selected = bundle.id in state.selectedBundles,
-                        onClick = { onToggle(bundle.id) },
-                    ) {
-                        Text(bundle.name, style = MaterialTheme.typography.titleLarge)
-                        Spacer(Modifier.height(4.dp))
-                        Text(bundle.description, style = MaterialTheme.typography.bodyMedium)
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            "${bundle.apps.size} apps",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
+                    SelectableCard(selected = selected, onClick = { onToggle(bundle.id) }) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            val iconScale by animateFloatAsState(
+                                if (selected) 1.08f else 1f,
+                                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                                label = "bundle-icon-scale",
+                            )
+                            Box(
+                                Modifier
+                                    .size(56.dp)
+                                    .scale(iconScale)
+                                    .clip(MaterialShapes.Cookie6Sided.toShape())
+                                    .background(
+                                        if (selected) MaterialTheme.colorScheme.primary
+                                        else MaterialTheme.colorScheme.secondaryContainer,
+                                    ),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    bundleIcon(bundle.id),
+                                    contentDescription = null,
+                                    tint = if (selected) MaterialTheme.colorScheme.onPrimary
+                                    else MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.size(28.dp),
+                                )
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(bundle.name, style = MaterialTheme.typography.titleLarge)
+                                Text(bundle.description, style = MaterialTheme.typography.bodyMedium)
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    "${bundle.apps.size} apps",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                            Crossfade(targetState = selected, label = "bundle-check") { on ->
+                                Icon(
+                                    if (on) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                                    contentDescription = if (on) "Selected" else "Not selected",
+                                    tint = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -202,7 +294,11 @@ private fun BundlesScreen(state: UiState, onToggle: (String) -> Unit, onContinue
             onClick = onContinue,
             enabled = state.selectedBundles.isNotEmpty(),
             modifier = Modifier.fillMaxWidth().padding(24.dp).height(56.dp),
-        ) { Text("Review apps", style = MaterialTheme.typography.titleMedium) }
+        ) {
+            Text("Review apps", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.width(8.dp))
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
+        }
     }
 }
 
@@ -250,7 +346,12 @@ private fun SelectableCard(selected: Boolean, onClick: () -> Unit, content: @Com
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ReviewScreen(state: UiState, onChoose: (String, String) -> Unit, onInstall: () -> Unit) {
+private fun ReviewScreen(
+    state: UiState,
+    onChoose: (String, String) -> Unit,
+    onInstall: () -> Unit,
+    onBack: () -> Unit,
+) {
     val context = LocalContext.current
     val count = state.selection.size
     // Read the theme's motion specs here: the transition lambda below is not composable.
@@ -259,36 +360,44 @@ private fun ReviewScreen(state: UiState, onChoose: (String, String) -> Unit, onI
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize().statusBarsPadding(),
-            contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item(key = "title") {
-                Text("Review apps", style = MaterialTheme.typography.headlineLarge)
-                Spacer(Modifier.height(4.dp))
-                Text(
+                ScreenHeader(
+                    "Review apps",
                     "One app per category. Tap the selected one to skip it.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    onBack,
                 )
             }
             state.categories.forEach { categoryId ->
                 val category = state.catalog.categoriesById[categoryId] ?: return@forEach
                 val apps = state.catalog.apps.filter { it.category == categoryId }
                 item(key = "h-$categoryId") {
-                    Column(Modifier.animateItem()) {
-                    Text(
-                        category.name,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(top = 16.dp),
-                    )
-                    if (categoryId in state.rom.ships) {
-                        Text(
-                            "${state.rom.name} already ships one",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 8.dp, top = 20.dp, bottom = 4.dp).animateItem(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        IconBadge(
+                            categoryIcon(categoryId),
+                            MaterialTheme.colorScheme.primaryContainer,
+                            MaterialTheme.colorScheme.onPrimaryContainer,
                         )
-                    }
+                        Column {
+                            Text(
+                                category.name,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            if (categoryId in state.rom.ships) {
+                                Text(
+                                    "${state.rom.name} already ships one",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
                     }
                 }
                 items(apps, key = { it.id }) { app ->
@@ -326,35 +435,84 @@ private fun ReviewScreen(state: UiState, onChoose: (String, String) -> Unit, onI
                     label = "install-count",
                 ) { n -> Text("Install $n app${if (n == 1) "" else "s"}") }
             },
-            icon = {},
+            icon = { Icon(Icons.Rounded.InstallMobile, contentDescription = null) },
         )
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun AppRow(modifier: Modifier, app: AppEntry, selected: Boolean, installed: Boolean, onClick: () -> Unit) {
+    val container by animateColorAsState(
+        if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        label = "row-color",
+    )
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(20.dp))
+            .background(container)
             .clickable(onClick = onClick)
-            .padding(vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        RadioButton(selected = selected, onClick = onClick)
-        Column(Modifier.weight(1f)) {
+        AppAvatar(app, installed)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(app.name, style = MaterialTheme.typography.titleSmall)
             Text(
                 app.summary,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            val tags = buildList {
-                add(app.license)
-                if (installed) add("Already installed")
-                if (!app.verified) add("Unverified source")
-            }.joinToString(" · ")
-            Text(tags, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+            Spacer(Modifier.height(4.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                MiniChip(
+                    Icons.Rounded.Code,
+                    app.license,
+                    MaterialTheme.colorScheme.surfaceContainerHighest,
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (installed) {
+                    MiniChip(
+                        Icons.Rounded.CheckCircle,
+                        "Installed",
+                        MaterialTheme.colorScheme.tertiaryContainer,
+                        MaterialTheme.colorScheme.onTertiaryContainer,
+                    )
+                }
+                if (!app.verified) {
+                    MiniChip(
+                        Icons.Rounded.GppMaybe,
+                        "Unverified",
+                        MaterialTheme.colorScheme.errorContainer,
+                        MaterialTheme.colorScheme.onErrorContainer,
+                    )
+                }
+            }
+        }
+        Crossfade(targetState = selected, label = "row-check") { on ->
+            if (on) {
+                Box(
+                    Modifier.size(28.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        Icons.Rounded.Check,
+                        contentDescription = "Selected",
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            } else {
+                Icon(
+                    Icons.Rounded.RadioButtonUnchecked,
+                    contentDescription = "Not selected",
+                    tint = MaterialTheme.colorScheme.outline,
+                    modifier = Modifier.size(28.dp),
+                )
+            }
         }
     }
 }
@@ -383,21 +541,46 @@ private fun InstallingScreen(state: UiState, onFinish: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             items(state.jobs, key = { it.app.id }) { job ->
-                Column(Modifier.fillMaxWidth().animateItem()) {
-                    Text(job.app.name, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        job.message?.let { "${job.status.label}: $it" } ?: job.status.label,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = when (job.status) {
-                            JobStatus.Failed -> MaterialTheme.colorScheme.error
-                            JobStatus.Done -> MaterialTheme.colorScheme.primary
-                            else -> MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    )
-                    AnimatedVisibility(visible = job.status == JobStatus.Downloading) {
-                        LinearWavyProgressIndicator(
-                            progress = { job.progress },
-                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                val tint = when (job.status) {
+                    JobStatus.Failed -> MaterialTheme.colorScheme.error
+                    JobStatus.Done -> MaterialTheme.colorScheme.primary
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                }
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .animateItem()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    AppAvatar(job.app, installed = job.status == JobStatus.Done)
+                    Column(Modifier.weight(1f)) {
+                        Text(job.app.name, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            job.message?.let { "${job.status.label}: $it" } ?: job.status.label,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = tint,
+                        )
+                        AnimatedVisibility(visible = job.status == JobStatus.Downloading) {
+                            LinearWavyProgressIndicator(
+                                progress = { job.progress },
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                            )
+                        }
+                    }
+                    Crossfade(targetState = job.status, label = "job-status") { status ->
+                        Icon(
+                            statusIcon(status),
+                            contentDescription = status.label,
+                            tint = when (status) {
+                                JobStatus.Failed -> MaterialTheme.colorScheme.error
+                                JobStatus.Done -> MaterialTheme.colorScheme.primary
+                                else -> MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            modifier = Modifier.size(28.dp),
                         )
                     }
                 }
@@ -407,7 +590,11 @@ private fun InstallingScreen(state: UiState, onFinish: () -> Unit) {
             Button(
                 onClick = onFinish,
                 modifier = Modifier.fillMaxWidth().padding(24.dp).height(56.dp),
-            ) { Text("Done", style = MaterialTheme.typography.titleMedium) }
+            ) {
+                Icon(Icons.Rounded.CheckCircle, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text("Done", style = MaterialTheme.typography.titleMedium)
+            }
         }
     }
 }
