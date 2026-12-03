@@ -253,6 +253,9 @@ private fun SelectableCard(selected: Boolean, onClick: () -> Unit, content: @Com
 private fun ReviewScreen(state: UiState, onChoose: (String, String) -> Unit, onInstall: () -> Unit) {
     val context = LocalContext.current
     val count = state.selection.size
+    // Read the theme's motion specs here: the transition lambda below is not composable.
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize().statusBarsPadding(),
@@ -317,9 +320,8 @@ private fun ReviewScreen(state: UiState, onChoose: (String, String) -> Unit, onI
                     targetState = count,
                     transitionSpec = {
                         val up = targetState > initialState
-                        (slideInVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) { if (up) it else -it } +
-                            fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec())) togetherWith
-                            (slideOutVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) { if (up) -it else it } + fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()))
+                        (slideInVertically(spatial) { if (up) it else -it } + fadeIn(effects)) togetherWith
+                            (slideOutVertically(spatial) { if (up) -it else it } + fadeOut(effects))
                     },
                     label = "install-count",
                 ) { n -> Text("Install $n app${if (n == 1) "" else "s"}") }
