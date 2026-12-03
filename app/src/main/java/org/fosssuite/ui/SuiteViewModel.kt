@@ -124,7 +124,13 @@ class SuiteViewModel(application: Application) : AndroidViewModel(application) {
 
     fun finish() = _state.update {
         val installed = it.catalog.apps.map { a -> a.packageName }.filter { p -> RomDetector.isInstalled(pm, p) }.toSet()
-        it.copy(step = Step.Welcome, jobs = emptyList(), installedPackages = installed)
+        it.copy(
+            step = Step.Welcome,
+            jobs = emptyList(),
+            installedPackages = installed,
+            // Recompute so apps that were just installed are not preselected again.
+            selection = SelectionPlanner.defaults(it.catalog, it.selectedBundles, it.rom, installed),
+        )
     }
 
     private suspend fun runJob(app: AppEntry) {

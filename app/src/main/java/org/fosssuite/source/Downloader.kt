@@ -12,7 +12,8 @@ class Downloader(private val client: OkHttpClient, private val dir: File) {
     /** Streams the APK into [dir], reporting 0..1 progress, and verifies sha256 when one is known. */
     suspend fun download(apk: ResolvedApk, onProgress: (Float) -> Unit): File = withContext(Dispatchers.IO) {
         dir.mkdirs()
-        val out = File(dir, apk.fileName)
+        // The name comes from a remote source; keep only its last path segment so it cannot escape [dir].
+        val out = File(dir, File(apk.fileName).name)
         val digest = MessageDigest.getInstance("SHA-256")
         client.newCall(Request.Builder().url(apk.url).build()).execute().use { resp ->
             check(resp.isSuccessful) { "HTTP ${resp.code} downloading ${apk.fileName}" }
