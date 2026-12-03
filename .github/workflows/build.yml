@@ -39,9 +39,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: PROBE material3 versions (temporary)
-        run: curl -s https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' | tail -40 | tr '\n' ' '
-
       - name: Unit tests
         run: ./gradlew --no-daemon testDebugUnitTest
 

@@ -42,8 +42,9 @@ dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2025.09.00")
     implementation(composeBom)
     // Material 3 Expressive APIs (MaterialExpressiveTheme, MotionScheme.expressive, LoadingIndicator,
-    // wavy progress, MaterialShapes) need 1.4.0+. Pinned explicitly so the BOM cannot downgrade it.
-    implementation("androidx.compose.material3:material3:1.4.0")
+    // wavy progress, MaterialShapes) are internal in 1.4.0 and public from 1.5.0. Pinned explicitly
+    // so the BOM cannot downgrade it.
+    implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
