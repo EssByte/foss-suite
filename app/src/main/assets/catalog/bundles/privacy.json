@@ -1,0 +1,12 @@
+{
+  "id": "privacy",
+  "name": "Privacy",
+  "description": "Messaging, mail, passwords and network privacy.",
+  "apps": [
+    "molly",
+    "briar",
+    "fairemail",
+    "keepassdx",
+    "wireguard"
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fossify-contacts",
+    "name": "Fossify Contacts",
+    "category": "contacts",
+    "license": "GPL-3.0",
+    "summary": "Contact manager.",
+    "packageName": "org.fossify.contacts",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.fossify.contacts"
+    },
+    "verified": false
+  }
+]

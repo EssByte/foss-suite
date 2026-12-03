@@ -1,0 +1,16 @@
+[
+  {
+    "id": "wireguard",
+    "name": "WireGuard",
+    "category": "vpn",
+    "license": "Apache-2.0",
+    "summary": "Official WireGuard client.",
+    "packageName": "com.wireguard.android",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "com.wireguard.android"
+    },
+    "verified": false
+  }
+]

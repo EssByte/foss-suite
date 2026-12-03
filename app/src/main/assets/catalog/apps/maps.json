@@ -1,0 +1,30 @@
+[
+  {
+    "id": "organicmaps",
+    "name": "Organic Maps",
+    "category": "maps",
+    "license": "Apache-2.0",
+    "summary": "Offline OpenStreetMap maps and navigation.",
+    "packageName": "app.organicmaps",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "app.organicmaps"
+    },
+    "verified": false
+  },
+  {
+    "id": "osmand",
+    "name": "OsmAnd~",
+    "category": "maps",
+    "license": "GPL-3.0",
+    "summary": "Offline maps with advanced routing.",
+    "packageName": "net.osmand.plus",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "net.osmand.plus"
+    },
+    "verified": false
+  }
+]

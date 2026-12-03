@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fossify-camera",
+    "name": "Fossify Camera",
+    "category": "camera",
+    "license": "GPL-3.0",
+    "summary": "Simple camera.",
+    "packageName": "org.fossify.camera",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.fossify.camera"
+    },
+    "verified": false
+  },
+  {
+    "id": "opencamera",
+    "name": "Open Camera",
+    "category": "camera",
+    "license": "GPL-3.0",
+    "summary": "Feature-rich camera with manual controls.",
+    "packageName": "net.sourceforge.opencamera",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "net.sourceforge.opencamera"
+    },
+    "verified": false
+  }
+]

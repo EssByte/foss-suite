@@ -1,0 +1,107 @@
+[
+  {
+    "id": "store",
+    "name": "App stores",
+    "order": 0
+  },
+  {
+    "id": "keyboard",
+    "name": "Keyboard",
+    "order": 1
+  },
+  {
+    "id": "browser",
+    "name": "Browser",
+    "order": 2
+  },
+  {
+    "id": "phone",
+    "name": "Phone / dialer",
+    "order": 3
+  },
+  {
+    "id": "messages",
+    "name": "SMS",
+    "order": 4
+  },
+  {
+    "id": "contacts",
+    "name": "Contacts",
+    "order": 5
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "order": 6
+  },
+  {
+    "id": "camera",
+    "name": "Camera",
+    "order": 7
+  },
+  {
+    "id": "gallery",
+    "name": "Gallery",
+    "order": 8
+  },
+  {
+    "id": "files",
+    "name": "File manager",
+    "order": 9
+  },
+  {
+    "id": "maps",
+    "name": "Maps & navigation",
+    "order": 10
+  },
+  {
+    "id": "email",
+    "name": "Email",
+    "order": 11
+  },
+  {
+    "id": "messenger",
+    "name": "Private messaging",
+    "order": 12
+  },
+  {
+    "id": "notes",
+    "name": "Notes",
+    "order": 13
+  },
+  {
+    "id": "authenticator",
+    "name": "2FA authenticator",
+    "order": 14
+  },
+  {
+    "id": "passwords",
+    "name": "Password manager",
+    "order": 15
+  },
+  {
+    "id": "vpn",
+    "name": "VPN",
+    "order": 16
+  },
+  {
+    "id": "video",
+    "name": "Video & streaming",
+    "order": 17
+  },
+  {
+    "id": "podcasts",
+    "name": "Podcasts",
+    "order": 18
+  },
+  {
+    "id": "weather",
+    "name": "Weather",
+    "order": 19
+  },
+  {
+    "id": "sync",
+    "name": "File sync",
+    "order": 20
+  }
+]

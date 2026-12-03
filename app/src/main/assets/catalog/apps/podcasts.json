@@ -1,0 +1,16 @@
+[
+  {
+    "id": "antennapod",
+    "name": "AntennaPod",
+    "category": "podcasts",
+    "license": "GPL-3.0",
+    "summary": "Podcast manager and player.",
+    "packageName": "de.danoeh.antennapod",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "de.danoeh.antennapod"
+    },
+    "verified": false
+  }
+]

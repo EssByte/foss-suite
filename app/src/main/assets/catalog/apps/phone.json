@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fossify-phone",
+    "name": "Fossify Phone",
+    "category": "phone",
+    "license": "GPL-3.0",
+    "summary": "Dialer and call history.",
+    "packageName": "org.fossify.phone",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.fossify.phone"
+    },
+    "verified": false
+  }
+]

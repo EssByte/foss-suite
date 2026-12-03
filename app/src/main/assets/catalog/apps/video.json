@@ -1,0 +1,30 @@
+[
+  {
+    "id": "vlc",
+    "name": "VLC",
+    "category": "video",
+    "license": "GPL-2.0",
+    "summary": "Plays almost any local media.",
+    "packageName": "org.videolan.vlc",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.videolan.vlc"
+    },
+    "verified": false
+  },
+  {
+    "id": "newpipe",
+    "name": "NewPipe",
+    "category": "video",
+    "license": "GPL-3.0",
+    "summary": "Lightweight YouTube frontend, no Google services.",
+    "packageName": "org.schabi.newpipe",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.schabi.newpipe"
+    },
+    "verified": false
+  }
+]

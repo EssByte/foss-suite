@@ -1,0 +1,1 @@
+-keepclassmembers class org.fosssuite.model.** { *; }

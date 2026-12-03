@@ -1,0 +1,30 @@
+[
+  {
+    "id": "heliboard",
+    "name": "HeliBoard",
+    "category": "keyboard",
+    "license": "GPL-3.0",
+    "summary": "Privacy-respecting AOSP-based keyboard, no network access.",
+    "packageName": "helium314.keyboard",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "helium314.keyboard"
+    },
+    "verified": false
+  },
+  {
+    "id": "anysoftkeyboard",
+    "name": "AnySoftKeyboard",
+    "category": "keyboard",
+    "license": "Apache-2.0",
+    "summary": "Customisable keyboard with many languages.",
+    "packageName": "com.menny.android.anysoftkeyboard",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "com.menny.android.anysoftkeyboard"
+    },
+    "verified": false
+  }
+]

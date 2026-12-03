@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fairemail",
+    "name": "FairEmail",
+    "category": "email",
+    "license": "GPL-3.0",
+    "summary": "Privacy-oriented email client.",
+    "packageName": "eu.faircode.email",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "eu.faircode.email"
+    },
+    "verified": false
+  },
+  {
+    "id": "thunderbird",
+    "name": "Thunderbird",
+    "category": "email",
+    "license": "MPL-2.0",
+    "summary": "Official Thunderbird for Android.",
+    "packageName": "net.thunderbird.android",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "net.thunderbird.android"
+    },
+    "verified": false
+  }
+]

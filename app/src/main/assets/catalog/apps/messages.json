@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fossify-messages",
+    "name": "Fossify Messages",
+    "category": "messages",
+    "license": "GPL-3.0",
+    "summary": "SMS and MMS.",
+    "packageName": "org.fossify.messages",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.fossify.messages"
+    },
+    "verified": false
+  }
+]

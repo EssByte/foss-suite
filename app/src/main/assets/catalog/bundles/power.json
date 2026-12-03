@@ -1,0 +1,11 @@
+{
+  "id": "power",
+  "name": "Power user",
+  "description": "Sync, notes and alternate stores.",
+  "apps": [
+    "syncthing",
+    "markor",
+    "aurora",
+    "osmand"
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "markor",
+    "name": "Markor",
+    "category": "notes",
+    "license": "GPL-3.0",
+    "summary": "Markdown and todo.txt editor.",
+    "packageName": "net.gsantner.markor",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "net.gsantner.markor"
+    },
+    "verified": false
+  }
+]

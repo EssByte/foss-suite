@@ -1,0 +1,62 @@
+[
+  {
+    "id": "lineageos",
+    "name": "LineageOS",
+    "detectPackages": [
+      "org.lineageos.updater"
+    ],
+    "ships": [
+      "browser",
+      "phone",
+      "messages",
+      "contacts",
+      "calendar",
+      "camera",
+      "gallery",
+      "files"
+    ],
+    "verified": false
+  },
+  {
+    "id": "grapheneos",
+    "name": "GrapheneOS",
+    "detectPackages": [
+      "app.grapheneos.camera"
+    ],
+    "ships": [
+      "browser",
+      "camera",
+      "phone",
+      "messages",
+      "contacts"
+    ],
+    "verified": false
+  },
+  {
+    "id": "eos",
+    "name": "/e/OS",
+    "detectPackages": [
+      "foundation.e.apps"
+    ],
+    "ships": [
+      "browser",
+      "phone",
+      "messages",
+      "contacts",
+      "calendar",
+      "camera",
+      "gallery",
+      "files",
+      "notes",
+      "email"
+    ],
+    "verified": false
+  },
+  {
+    "id": "generic",
+    "name": "Other ROM",
+    "detectPackages": [],
+    "ships": [],
+    "verified": false
+  }
+]

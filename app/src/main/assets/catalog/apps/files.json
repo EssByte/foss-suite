@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fossify-filemanager",
+    "name": "Fossify File Manager",
+    "category": "files",
+    "license": "GPL-3.0",
+    "summary": "Simple file manager.",
+    "packageName": "org.fossify.filemanager",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.fossify.filemanager"
+    },
+    "verified": false
+  },
+  {
+    "id": "materialfiles",
+    "name": "Material Files",
+    "category": "files",
+    "license": "GPL-3.0",
+    "summary": "Material Design file manager.",
+    "packageName": "me.zhanghai.android.files",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "me.zhanghai.android.files"
+    },
+    "verified": false
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "droidify",
+    "name": "Droid-ify",
+    "category": "store",
+    "license": "GPL-3.0",
+    "summary": "Material F-Droid client with repo management.",
+    "packageName": "com.looker.droidify",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "com.looker.droidify"
+    },
+    "verified": false
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora Store",
+    "category": "store",
+    "license": "GPL-3.0",
+    "summary": "Anonymous access to Play Store apps. Opt-in: pulls proprietary apps.",
+    "packageName": "com.aurora.store",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "com.aurora.store"
+    },
+    "verified": false
+  }
+]

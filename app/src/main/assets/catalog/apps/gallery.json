@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fossify-gallery",
+    "name": "Fossify Gallery",
+    "category": "gallery",
+    "license": "GPL-3.0",
+    "summary": "Photo and video gallery.",
+    "packageName": "org.fossify.gallery",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.fossify.gallery"
+    },
+    "verified": false
+  },
+  {
+    "id": "aves",
+    "name": "Aves",
+    "category": "gallery",
+    "license": "BSD-3-Clause",
+    "summary": "Gallery and metadata explorer.",
+    "packageName": "deckers.thibault.aves",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "deckers.thibault.aves"
+    },
+    "verified": false
+  }
+]

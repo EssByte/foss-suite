@@ -1,0 +1,20 @@
+{
+  "id": "base",
+  "name": "Base",
+  "description": "Core phone apps plus everything a fresh de-Googled ROM usually lacks.",
+  "apps": [
+    "droidify",
+    "heliboard",
+    "fennec",
+    "fossify-phone",
+    "fossify-messages",
+    "fossify-contacts",
+    "fossify-calendar",
+    "fossify-camera",
+    "fossify-gallery",
+    "fossify-filemanager",
+    "organicmaps",
+    "aegis",
+    "vlc"
+  ]
+}

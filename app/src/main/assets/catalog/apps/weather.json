@@ -1,0 +1,16 @@
+[
+  {
+    "id": "breezy",
+    "name": "Breezy Weather",
+    "category": "weather",
+    "license": "LGPL-3.0",
+    "summary": "Weather with multiple providers, no tracking SDKs.",
+    "packageName": "org.breezyweather",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.breezyweather"
+    },
+    "verified": false
+  }
+]

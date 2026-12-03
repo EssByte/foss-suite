@@ -1,0 +1,16 @@
+[
+  {
+    "id": "aegis",
+    "name": "Aegis Authenticator",
+    "category": "authenticator",
+    "license": "GPL-3.0",
+    "summary": "Encrypted TOTP/HOTP 2FA with backups.",
+    "packageName": "com.beemdevelopment.aegis",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "com.beemdevelopment.aegis"
+    },
+    "verified": false
+  }
+]

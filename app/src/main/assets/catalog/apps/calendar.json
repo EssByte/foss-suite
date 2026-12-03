@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fossify-calendar",
+    "name": "Fossify Calendar",
+    "category": "calendar",
+    "license": "GPL-3.0",
+    "summary": "Offline calendar.",
+    "packageName": "org.fossify.calendar",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.fossify.calendar"
+    },
+    "verified": false
+  },
+  {
+    "id": "etar",
+    "name": "Etar",
+    "category": "calendar",
+    "license": "GPL-3.0",
+    "summary": "Material calendar, AOSP-derived.",
+    "packageName": "ws.xsoh.etar",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "ws.xsoh.etar"
+    },
+    "verified": false
+  }
+]

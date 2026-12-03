@@ -1,0 +1,10 @@
+{
+  "id": "media",
+  "name": "Media",
+  "description": "Video, podcasts and weather.",
+  "apps": [
+    "newpipe",
+    "antennapod",
+    "breezy"
+  ]
+}
