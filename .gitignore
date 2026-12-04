@@ -6,3 +6,9 @@ local.properties
 captures/
 *.jks
 *.keystore
+
+# Signing material must never be committed
+*.jks
+*.keystore
+*.b64
+keystore.properties
