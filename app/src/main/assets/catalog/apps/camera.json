@@ -1,19 +1,5 @@
 [
   {
-    "id": "fossify-camera",
-    "name": "Fossify Camera",
-    "category": "camera",
-    "license": "GPL-3.0",
-    "summary": "Simple camera.",
-    "packageName": "org.fossify.camera",
-    "source": {
-      "type": "fdroid",
-      "repo": "fdroid",
-      "packageName": "org.fossify.camera"
-    },
-    "verified": false
-  },
-  {
     "id": "opencamera",
     "name": "Open Camera",
     "category": "camera",
