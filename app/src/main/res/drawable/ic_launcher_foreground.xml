@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shield with a download arrow and tray cut out of it. The cut-outs show the background colour,
+     and the same drawable is the themed (monochrome) icon. Kept inside the 66dp adaptive safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,26 L78,34 V54 C78,68 68,77 54,82 C40,77 30,68 30,54 V34 Z M51.5,38 H56.5 V52 H63 L54,62 L45,52 H51.5 Z M44,66 H64 V70 H44 Z" />
+</vector>

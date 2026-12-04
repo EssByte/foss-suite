@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Foss Suite">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E4C3A"/>
+      <stop offset="1" stop-color="#1B8A68"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="28" fill="url(#g)"/>
+  <circle cx="1090" cy="40" r="170" fill="#fff" opacity="0.06"/>
+  <circle cx="980" cy="300" r="120" fill="#fff" opacity="0.05"/>
+  <g transform="translate(70,58) scale(2.0)">
+    <rect width="108" height="108" rx="26" fill="#fff" opacity="0.14"/>
+    <path fill="#fff" fill-rule="evenodd" d="M54,26 L78,34 V54 C78,68 68,77 54,82 C40,77 30,68 30,54 V34 Z M51.5,38 H56.5 V52 H63 L54,62 L45,52 H51.5 Z M44,66 H64 V70 H44 Z"/>
+  </g>
+  <text x="330" y="150" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#fff">Foss Suite</text>
+  <text x="332" y="206" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#fff" opacity="0.9">Set up a de-Googled phone with open-source apps, in one go.</text>
+  <text x="332" y="252" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#fff" opacity="0.7">Material 3 Expressive · Verified downloads · GPL-3.0-or-later</text>
+</svg>

@@ -1,0 +1,18 @@
+Foss Suite is a one-time setup app for a fresh de-Googled Android ROM. Pick a bundle (Base, Privacy, Media or Power user), choose one open-source app per category, and Foss Suite downloads and installs them for you.
+
+<b>What it does</b>
+• Bundles for common setups, with one app chosen per category and alternatives a tap away.
+• Skips categories your ROM already ships an app for, and apps that are already installed.
+• Installs through the standard Android installer, with one system confirmation per app.
+
+<b>How downloads are checked</b>
+• F-Droid apps: the repository index is verified against a pinned key, and every APK is checked against its signed hash, size and signing certificate.
+• GitHub apps: the developer's pinned signing certificate and the published SHA-256 digest must both match.
+• Anything that fails a check is refused.
+
+<b>Permissions</b>
+• Install packages: to hand each app to the Android installer.
+• See installed apps: to skip apps you already have.
+• Internet: to download the catalog and the apps.
+
+Free software under GPL-3.0-or-later. No ads, no tracking, no accounts.
