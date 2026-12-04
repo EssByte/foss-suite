@@ -3,7 +3,13 @@ package org.fosssuite.model
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class Category(val id: String, val name: String, val order: Int)
+data class Category(
+    val id: String,
+    val name: String,
+    val order: Int,
+    /** Essential phone functions (dialer, SMS, contacts, camera, files, clock) that many ROMs already ship. */
+    val core: Boolean = false,
+)
 
 /**
  * Where an APK comes from.

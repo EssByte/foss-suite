@@ -56,12 +56,14 @@ import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -115,7 +117,7 @@ fun SuiteApp(vm: SuiteViewModel = viewModel()) {
         ) { step ->
             when (step) {
                 Step.Welcome -> WelcomeScreen(state.rom.name, vm::start)
-                Step.Bundles -> BundlesScreen(state, vm::toggleBundle, vm::toReview) { vm.back() }
+                Step.Bundles -> BundlesScreen(state, vm::toggleBundle, vm::setSkipShipped, vm::toReview) { vm.back() }
                 Step.Review -> ReviewScreen(state, vm::choose, vm::install) { vm.back() }
                 Step.Installing -> InstallingScreen(state, vm::finish)
             }
@@ -230,7 +232,13 @@ private fun ScreenHeader(title: String, subtitle: String, onBack: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun BundlesScreen(state: UiState, onToggle: (String) -> Unit, onContinue: () -> Unit, onBack: () -> Unit) {
+private fun BundlesScreen(
+    state: UiState,
+    onToggle: (String) -> Unit,
+    onSkipShipped: (Boolean) -> Unit,
+    onContinue: () -> Unit,
+    onBack: () -> Unit,
+) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         ScreenHeader("Choose bundles", "Pick what you need. You can fine-tune every app next.", onBack)
         LazyColumn(
@@ -288,6 +296,28 @@ private fun BundlesScreen(state: UiState, onToggle: (String) -> Unit, onContinue
                         }
                     }
                 }
+            }
+        }
+        if (state.rom.ships.isNotEmpty()) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                IconBadge(
+                    Icons.Rounded.PhoneAndroid,
+                    MaterialTheme.colorScheme.secondaryContainer,
+                    MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+                Column(Modifier.weight(1f)) {
+                    Text("Skip what ${state.rom.name} already ships", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Those categories start unselected. You can still pick one.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(checked = state.skipShipped, onCheckedChange = onSkipShipped)
             }
         }
         Button(
@@ -385,11 +415,21 @@ private fun ReviewScreen(
                             MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Column {
-                            Text(
-                                category.name,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    category.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                if (category.core) {
+                                    MiniChip(
+                                        Icons.Rounded.Star,
+                                        "Core",
+                                        MaterialTheme.colorScheme.tertiaryContainer,
+                                        MaterialTheme.colorScheme.onTertiaryContainer,
+                                    )
+                                }
+                            }
                             if (categoryId in state.rom.ships) {
                                 Text(
                                     "${state.rom.name} already ships one",

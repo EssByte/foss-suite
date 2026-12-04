@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fossify-clock",
+    "name": "Fossify Clock",
+    "category": "clock",
+    "license": "GPL-3.0",
+    "summary": "Alarm, timer and stopwatch.",
+    "packageName": "org.fossify.clock",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "org.fossify.clock"
+    },
+    "verified": false
+  }
+]

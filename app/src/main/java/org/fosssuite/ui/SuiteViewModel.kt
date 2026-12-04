@@ -57,6 +57,8 @@ data class UiState(
     val rom: RomProfile,
     val installedPackages: Set<String>,
     val selectedBundles: Set<String> = setOf("base"),
+    /** When true, categories the detected ROM already ships start unselected. */
+    val skipShipped: Boolean = true,
     /** category id -> chosen app id; a missing key means "skip this category". */
     val selection: Map<String, String> = emptyMap(),
     val jobs: List<InstallJob> = emptyList(),
@@ -121,7 +123,14 @@ class SuiteViewModel(application: Application) : AndroidViewModel(application) {
         val bundles = if (id in it.selectedBundles) it.selectedBundles - id else it.selectedBundles + id
         it.copy(
             selectedBundles = bundles,
-            selection = SelectionPlanner.defaults(it.catalog, bundles, it.rom, it.installedPackages),
+            selection = SelectionPlanner.defaults(it.catalog, bundles, it.rom, it.installedPackages, it.skipShipped),
+        )
+    }
+
+    fun setSkipShipped(skip: Boolean) = _state.update {
+        it.copy(
+            skipShipped = skip,
+            selection = SelectionPlanner.defaults(it.catalog, it.selectedBundles, it.rom, it.installedPackages, skip),
         )
     }
 
@@ -152,7 +161,7 @@ class SuiteViewModel(application: Application) : AndroidViewModel(application) {
             jobs = emptyList(),
             installedPackages = installed,
             // Recompute so apps that were just installed are not preselected again.
-            selection = SelectionPlanner.defaults(it.catalog, it.selectedBundles, it.rom, installed),
+            selection = SelectionPlanner.defaults(it.catalog, it.selectedBundles, it.rom, installed, it.skipShipped),
         )
     }
 

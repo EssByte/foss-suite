@@ -16,7 +16,7 @@ object SelectionPlanner {
 
     /**
      * Default pick per category (category id -> app id).
-     * Skipped: apps already installed, and categories the ROM already ships a default for.
+     * Skipped: apps already installed, and (when [skipShipped] is true) categories the ROM already ships.
      * The first bundle app in a category wins; the user can change it in the review step.
      */
     fun defaults(
@@ -24,12 +24,13 @@ object SelectionPlanner {
         bundleIds: Set<String>,
         rom: RomProfile,
         installedPackages: Set<String>,
+        skipShipped: Boolean = true,
     ): Map<String, String> {
         val out = LinkedHashMap<String, String>()
         for (id in bundleAppIds(catalog, bundleIds)) {
             val app = catalog.appsById[id] ?: continue
             if (app.packageName in installedPackages) continue
-            if (app.category in rom.ships) continue
+            if (skipShipped && app.category in rom.ships) continue
             out.putIfAbsent(app.category, app.id)
         }
         return out

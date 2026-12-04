@@ -17,6 +17,8 @@ def load(path):
 cats = load(os.path.join(ROOT, "categories.json"))
 cat_ids = {c["id"] for c in cats}
 if len(cat_ids) != len(cats): err("duplicate category ids")
+for c in cats:
+    if not isinstance(c.get("core", False), bool): err(f"category {c['id']}: core must be true or false")
 
 apps = []
 for path in sorted(glob.glob(os.path.join(ROOT, "apps", "*.json"))):

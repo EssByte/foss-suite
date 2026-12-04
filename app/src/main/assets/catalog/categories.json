@@ -2,96 +2,121 @@
   {
     "id": "store",
     "name": "App stores",
-    "order": 0
+    "order": 0,
+    "core": false
   },
   {
     "id": "keyboard",
     "name": "Keyboard",
-    "order": 1
+    "order": 1,
+    "core": false
   },
   {
     "id": "browser",
     "name": "Browser",
-    "order": 2
+    "order": 2,
+    "core": false
   },
   {
     "id": "phone",
     "name": "Phone / dialer",
-    "order": 3
+    "order": 3,
+    "core": true
   },
   {
     "id": "messages",
     "name": "SMS",
-    "order": 4
+    "order": 4,
+    "core": true
   },
   {
     "id": "contacts",
     "name": "Contacts",
-    "order": 5
+    "order": 5,
+    "core": true
   },
   {
     "id": "calendar",
     "name": "Calendar",
-    "order": 6
+    "order": 6,
+    "core": false
+  },
+  {
+    "id": "clock",
+    "name": "Clock and alarm",
+    "order": 7,
+    "core": true
   },
   {
     "id": "camera",
     "name": "Camera",
-    "order": 7
+    "order": 8,
+    "core": true
   },
   {
     "id": "gallery",
     "name": "Gallery",
-    "order": 8
+    "order": 9,
+    "core": false
   },
   {
     "id": "files",
     "name": "File manager",
-    "order": 9
+    "order": 10,
+    "core": true
   },
   {
     "id": "maps",
     "name": "Maps & navigation",
-    "order": 10
+    "order": 11,
+    "core": false
   },
   {
     "id": "email",
     "name": "Email",
-    "order": 11
+    "order": 12,
+    "core": false
   },
   {
     "id": "messenger",
     "name": "Private messaging",
-    "order": 12
+    "order": 13,
+    "core": false
   },
   {
     "id": "notes",
     "name": "Notes",
-    "order": 13
+    "order": 14,
+    "core": false
   },
   {
     "id": "authenticator",
     "name": "2FA authenticator",
-    "order": 14
+    "order": 15,
+    "core": false
   },
   {
     "id": "passwords",
     "name": "Password manager",
-    "order": 15
+    "order": 16,
+    "core": false
   },
   {
     "id": "video",
     "name": "Video & streaming",
-    "order": 17
+    "order": 17,
+    "core": false
   },
   {
     "id": "podcasts",
     "name": "Podcasts",
-    "order": 18
+    "order": 18,
+    "core": false
   },
   {
     "id": "weather",
     "name": "Weather",
-    "order": 19
+    "order": 19,
+    "core": false
   }
 ]

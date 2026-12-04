@@ -32,6 +32,12 @@ class SelectionPlannerTest {
         assertEquals(mapOf("maps" to "maps-a"), d)
     }
 
+    @Test fun keepsShippedCategoriesWhenSkipIsOff() {
+        val rom = generic.copy(ships = listOf("camera"))
+        val d = SelectionPlanner.defaults(catalog, setOf("base"), rom, emptySet(), skipShipped = false)
+        assertEquals(mapOf("camera" to "cam-a", "maps" to "maps-a"), d)
+    }
+
     @Test fun skipsInstalledAppsButFallsThroughToAlternative() {
         val d = SelectionPlanner.defaults(catalog, setOf("base"), generic, setOf("pkg.cam-a"))
         assertEquals("cam-b", d["camera"])

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Call
@@ -73,6 +74,7 @@ fun categoryIcon(id: String): ImageVector = when (id) {
     "messages" -> Icons.Rounded.Sms
     "contacts" -> Icons.Rounded.Contacts
     "calendar" -> Icons.Rounded.CalendarMonth
+    "clock" -> Icons.Rounded.Alarm
     "camera" -> Icons.Rounded.PhotoCamera
     "gallery" -> Icons.Rounded.PhotoLibrary
     "files" -> Icons.Rounded.Folder
