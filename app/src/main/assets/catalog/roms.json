@@ -6,7 +6,6 @@
       "org.lineageos.updater"
     ],
     "ships": [
-      "browser",
       "phone",
       "messages",
       "contacts",
@@ -24,7 +23,6 @@
       "app.grapheneos.camera"
     ],
     "ships": [
-      "browser",
       "camera",
       "phone",
       "messages",
@@ -39,7 +37,6 @@
       "foundation.e.apps"
     ],
     "ships": [
-      "browser",
       "phone",
       "messages",
       "contacts",
@@ -47,7 +44,6 @@
       "camera",
       "gallery",
       "files",
-      "notes",
       "email"
     ],
     "verified": false

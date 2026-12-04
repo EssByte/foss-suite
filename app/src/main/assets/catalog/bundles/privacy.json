@@ -4,9 +4,8 @@
   "description": "Messaging, mail, passwords and network privacy.",
   "apps": [
     "molly",
-    "briar",
-    "fairemail",
-    "keepassdx",
+    "thunderbird",
+    "bitwarden",
     "mullvad"
   ]
 }

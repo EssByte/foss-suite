@@ -1,15 +1,15 @@
 [
   {
-    "id": "aegis",
-    "name": "Aegis Authenticator",
+    "id": "ente-auth",
+    "name": "Ente Auth",
     "category": "authenticator",
-    "license": "GPL-3.0",
-    "summary": "Encrypted TOTP/HOTP 2FA with backups.",
-    "packageName": "com.beemdevelopment.aegis",
+    "license": "AGPL-3.0",
+    "summary": "Two-factor codes with optional end-to-end encrypted backup.",
+    "packageName": "io.ente.auth",
     "source": {
       "type": "fdroid",
       "repo": "fdroid",
-      "packageName": "com.beemdevelopment.aegis"
+      "packageName": "io.ente.auth"
     },
     "verified": false
   }

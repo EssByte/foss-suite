@@ -5,7 +5,6 @@
   "apps": [
     "droidify",
     "heliboard",
-    "fennec",
     "fossify-phone",
     "fossify-messages",
     "fossify-contacts",
@@ -15,7 +14,7 @@
     "fossify-gallery",
     "fossify-filemanager",
     "organicmaps",
-    "aegis",
+    "ente-auth",
     "vlc"
   ]
 }

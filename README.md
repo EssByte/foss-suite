@@ -80,7 +80,7 @@ Allow installs from your browser or file manager when Android asks.
 
 - Compiles, passes unit tests, and the F-Droid trust chain is checked live against f-droid.org in CI.
 - The catalog loads and the UI runs on a phone. The **install path has not been tested on a real ROM yet**.
-- GitHub-source entries (Molly, Signal, Obtainium, Mullvad VPN, Syncthing-Fork) are pinned to the signers seen
+- GitHub-source entries (Molly, Bitwarden, Proton Mail, Obtainium, Mullvad VPN, Syncthing-Fork) are pinned to the signers seen
   in current releases but are still flagged **unverified** until each fingerprint is cross-checked with the
   developer. The UI labels them "Unverified source".
 - Material 3 Expressive needs an alpha (`material3:1.5.0-alpha04`) until `compileSdk 37` is available.

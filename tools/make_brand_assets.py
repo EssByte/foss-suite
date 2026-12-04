@@ -115,8 +115,8 @@ chips = "".join(chip(448 + i * 0, 0, 0, "") for i in range(0))
 # Bundles
 cards = [("Base", "Phone, messages and|camera, files, clock.", "pc", "opc", "pri", COOKIE),
          ("Privacy", "Encrypted chat, mail,|passwords and VPN.", "sc", "osc", "pri", FLOWER),
-         ("Media", "Gallery, video, podcasts|and weather.", "tc", "otc", "pri", CLOVER),
-         ("Power user", "Files, sync, notes,|maps and tools.", "card", "ink", "pri", BURST)]
+         ("Media", "A video player,|more to come.", "tc", "otc", "pri", CLOVER),
+         ("Power user", "Sync, alternate|stores and maps.", "card", "ink", "pri", BURST)]
 body = ""
 for i, (name, blurb, cc, tc_, sc_, shape) in enumerate(cards):
     x = i * 300

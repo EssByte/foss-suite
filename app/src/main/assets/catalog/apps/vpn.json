@@ -15,5 +15,19 @@
       "7be21930c3b4d73906b08930450a1d3afbd22c98d9d8e987df8c1fbc2d0c90bb"
     ],
     "verified": false
+  },
+  {
+    "id": "protonvpn",
+    "name": "Proton VPN",
+    "category": "vpn",
+    "license": "GPL-3.0",
+    "summary": "Client for the Proton VPN service (needs a Proton account).",
+    "packageName": "ch.protonvpn.android",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "ch.protonvpn.android"
+    },
+    "verified": false
   }
 ]

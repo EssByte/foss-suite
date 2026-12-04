@@ -1,19 +1,5 @@
 [
   {
-    "id": "fairemail",
-    "name": "FairEmail",
-    "category": "email",
-    "license": "GPL-3.0",
-    "summary": "Privacy-oriented email client.",
-    "packageName": "eu.faircode.email",
-    "source": {
-      "type": "fdroid",
-      "repo": "fdroid",
-      "packageName": "eu.faircode.email"
-    },
-    "verified": false
-  },
-  {
     "id": "thunderbird",
     "name": "Thunderbird",
     "category": "email",
@@ -25,6 +11,23 @@
       "repo": "fdroid",
       "packageName": "net.thunderbird.android"
     },
+    "verified": false
+  },
+  {
+    "id": "protonmail",
+    "name": "Proton Mail",
+    "category": "email",
+    "license": "GPL-3.0",
+    "summary": "Client for Proton Mail (needs a Proton account).",
+    "packageName": "ch.protonmail.android",
+    "source": {
+      "type": "github",
+      "repo": "ProtonMail/android-mail",
+      "assetPattern": "^ProtonMail-[0-9._]+\\.apk$"
+    },
+    "signer": [
+      "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+    ],
     "verified": false
   }
 ]

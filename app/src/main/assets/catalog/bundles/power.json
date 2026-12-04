@@ -1,10 +1,9 @@
 {
   "id": "power",
   "name": "Power user",
-  "description": "Sync, notes and alternate stores.",
+  "description": "Sync and alternate stores and maps.",
   "apps": [
     "syncthing",
-    "markor",
     "aurora",
     "osmand"
   ]

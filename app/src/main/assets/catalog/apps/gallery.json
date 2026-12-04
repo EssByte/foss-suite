@@ -12,5 +12,19 @@
       "packageName": "org.fossify.gallery"
     },
     "verified": false
+  },
+  {
+    "id": "ente-photos",
+    "name": "Ente Photos",
+    "category": "gallery",
+    "license": "AGPL-3.0",
+    "summary": "Photo library with end-to-end encrypted backup.",
+    "packageName": "io.ente.photos.fdroid",
+    "source": {
+      "type": "fdroid",
+      "repo": "fdroid",
+      "packageName": "io.ente.photos.fdroid"
+    },
+    "verified": false
   }
 ]
