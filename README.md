@@ -20,6 +20,15 @@ whole list. Foss Suite is my fix for that: my own curated list, installed in one
 checked on the way. I'm sharing it in case it saves someone else the same chore. It is built for my own
 setup first, so expect opinionated defaults, and suggestions are welcome.
 
+## Screenshots
+
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="23%" alt="Welcome screen">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="23%" alt="Choose bundles">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="23%" alt="Review one app per category">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="23%" alt="Installing with progress">
+</p>
+
 ## Pick a bundle, then make it yours
 
 <p align="center">
