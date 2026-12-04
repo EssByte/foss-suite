@@ -26,5 +26,22 @@
       "packageName": "com.aurora.store"
     },
     "verified": false
+  },
+  {
+    "id": "obtainium",
+    "name": "Obtainium",
+    "category": "store",
+    "license": "GPL-3.0",
+    "summary": "Installs and updates apps straight from their developers' releases.",
+    "packageName": "dev.imranr.obtainium",
+    "source": {
+      "type": "github",
+      "repo": "ImranR98/Obtainium",
+      "assetPattern": "^app-release\\.apk$"
+    },
+    "signer": [
+      "b353601f6a1d5fd6603ae2f50be80cf301367b86b6ab8b1f66243da96cd57362"
+    ],
+    "verified": false
   }
 ]

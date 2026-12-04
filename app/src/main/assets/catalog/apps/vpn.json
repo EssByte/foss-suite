@@ -1,0 +1,19 @@
+[
+  {
+    "id": "mullvad",
+    "name": "Mullvad VPN",
+    "category": "vpn",
+    "license": "GPL-3.0",
+    "summary": "Client for the Mullvad VPN service (needs a Mullvad account).",
+    "packageName": "net.mullvad.mullvadvpn",
+    "source": {
+      "type": "github",
+      "repo": "mullvad/mullvadvpn-app",
+      "assetPattern": "^MullvadVPN-[0-9.]+\\.apk$"
+    },
+    "signer": [
+      "7be21930c3b4d73906b08930450a1d3afbd22c98d9d8e987df8c1fbc2d0c90bb"
+    ],
+    "verified": false
+  }
+]

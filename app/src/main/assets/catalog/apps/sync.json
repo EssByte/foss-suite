@@ -1,0 +1,19 @@
+[
+  {
+    "id": "syncthing",
+    "name": "Syncthing-Fork",
+    "category": "sync",
+    "license": "MPL-2.0",
+    "summary": "Continuous peer-to-peer file sync.",
+    "packageName": "com.github.catfriend1.syncthingfork",
+    "source": {
+      "type": "github",
+      "repo": "Catfriend1/syncthing-android",
+      "assetPattern": "^com\\.github\\.catfriend1\\.syncthingfork_release_v[0-9.]+\\.apk$"
+    },
+    "signer": [
+      "d374b8de5057013143c7d1515a015598c2df403be8160cae01a58c227e6e86aa"
+    ],
+    "verified": false
+  }
+]

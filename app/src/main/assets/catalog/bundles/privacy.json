@@ -3,8 +3,10 @@
   "name": "Privacy",
   "description": "Messaging, mail, passwords and network privacy.",
   "apps": [
+    "molly",
     "briar",
     "fairemail",
-    "keepassdx"
+    "keepassdx",
+    "mullvad"
   ]
 }

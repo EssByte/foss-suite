@@ -40,8 +40,10 @@ import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.VpnLock
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -88,6 +90,8 @@ fun categoryIcon(id: String): ImageVector = when (id) {
     "notes" -> Icons.Rounded.EditNote
     "authenticator" -> Icons.Rounded.VerifiedUser
     "passwords" -> Icons.Rounded.Key
+    "vpn" -> Icons.Rounded.VpnLock
+    "sync" -> Icons.Rounded.Sync
     "video" -> Icons.Rounded.Movie
     "podcasts" -> Icons.Rounded.Podcasts
     "weather" -> Icons.Rounded.WbSunny

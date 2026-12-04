@@ -102,21 +102,33 @@
     "core": false
   },
   {
+    "id": "vpn",
+    "name": "VPN",
+    "order": 17,
+    "core": false
+  },
+  {
+    "id": "sync",
+    "name": "File sync",
+    "order": 18,
+    "core": false
+  },
+  {
     "id": "video",
     "name": "Video & streaming",
-    "order": 17,
+    "order": 19,
     "core": false
   },
   {
     "id": "podcasts",
     "name": "Podcasts",
-    "order": 18,
+    "order": 20,
     "core": false
   },
   {
     "id": "weather",
     "name": "Weather",
-    "order": 19,
+    "order": 21,
     "core": false
   }
 ]
