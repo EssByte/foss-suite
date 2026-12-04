@@ -18,9 +18,14 @@ android {
     }
 
     buildTypes {
+        // Release is deliberately left unsigned here. CI signs it afterwards with apksigner (see
+        // .github/workflows/release.yml), so the Gradle output is the same bytes F-Droid builds and
+        // compares against, which is what makes the build reproducible.
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            // Keeps the git revision out of META-INF so the APK does not depend on checkout state.
+            vcsInfo.include = false
         }
         // For testing speed on a real phone. Same optimisation as release (R8 shrinking, not debuggable),
         // but signed with the debug key so it installs. Debug builds are much slower in Compose,

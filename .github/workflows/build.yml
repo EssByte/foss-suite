@@ -104,3 +104,37 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/github_probe.py
+
+  # F-Droid rebuilds the app and compares it with our signed APK. This job builds the unsigned release
+  # twice, from two different directories, and fails if the APKs differ.
+  reproducible:
+    name: Reproducible build check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: one
+      - uses: actions/checkout@v4
+        with:
+          path: two
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Build twice
+        run: |
+          (cd one && ./gradlew --no-daemon assembleRelease)
+          (cd two && ./gradlew --no-daemon assembleRelease)
+      - name: Compare
+        run: |
+          a=one/app/build/outputs/apk/release/app-release-unsigned.apk
+          b=two/app/build/outputs/apk/release/app-release-unsigned.apk
+          sha256sum "$a" "$b"
+          if cmp -s "$a" "$b"; then echo "reproducible: identical"; exit 0; fi
+          echo "APKs differ. Entries that differ:"
+          mkdir x y && (cd x && unzip -q "../$a") && (cd y && unzip -q "../$b")
+          diff -rq x y || true
+          exit 1
