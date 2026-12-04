@@ -59,6 +59,8 @@ See [SECURITY.md](SECURITY.md) for the threat model and how to report a problem.
 Foss Suite is not on F-Droid yet. Until then, grab a build from GitHub:
 
 - **Releases**: signed APKs with a SHA-256 file, from the [Releases](https://github.com/EssByte/foss-suite/releases) page.
+  Release signing certificate SHA-256: `7d558d60a2e199010bc0fe1ad55fda1bb990faa0fe325933ec1e036b73426e73`
+  Check it with `apksigner verify --print-certs foss-suite-v0.1.0.apk`.
 - **Every commit**: open a run under **Actions**, download `foss-suite-preview-apk` (fast, release-style) or
   `foss-suite-debug-apk` (slower, for debugging), unzip it and install the `.apk`.
   Both are signed with a throwaway debug key. Judge speed on the preview build, never the debug one.

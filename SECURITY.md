@@ -33,3 +33,13 @@ report and aim to fix confirmed problems before describing them publicly.
 ## Supported versions
 
 There is no stable release yet. Only the latest commit on the main development branch is supported.
+
+## Release signing key
+
+Releases are signed in CI with the maintainer's key. The certificate SHA-256 is:
+
+```
+7d558d60a2e199010bc0fe1ad55fda1bb990faa0fe325933ec1e036b73426e73
+```
+
+Check a download with `apksigner verify --print-certs <apk>`. A different fingerprint means the file is not an official release. The same key is used for the F-Droid build once it is accepted, because the build is reproducible.

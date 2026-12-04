@@ -1,6 +1,5 @@
 # Draft F-Droid build recipe. Copy to metadata/org.fosssuite.yml in a fork of
 # https://gitlab.com/fdroid/fdroiddata, after v0.1.0 is released and the repo is public.
-# Replace AllowedAPKSigningKeys with the SHA-256 of the release certificate (lowercase hex, no colons).
 Categories:
   - System
 License: GPL-3.0-or-later
@@ -22,7 +21,7 @@ Builds:
     gradle:
       - yes
 
-AllowedAPKSigningKeys: REPLACE_WITH_RELEASE_CERT_SHA256
+AllowedAPKSigningKeys: 7d558d60a2e199010bc0fe1ad55fda1bb990faa0fe325933ec1e036b73426e73
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
