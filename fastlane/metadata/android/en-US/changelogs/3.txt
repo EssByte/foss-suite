@@ -1,0 +1,1 @@
+New app list. Added Bitwarden, Ente Auth, Ente Photos, Proton Mail and Proton VPN. Removed several apps, and Base now includes Open Camera, Etar, Material Files and Ente Photos. GitHub-sourced apps are still marked unverified.
