@@ -80,3 +80,16 @@ jobs:
         env:
           FOSS_LIVE: "1"
         run: ./gradlew --no-daemon testDebugUnitTest --tests 'org.fosssuite.source.LiveFDroidTest'
+
+  github-probe:
+    name: GitHub release probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Informational: never fails the build. Prints GHPROBE lines for people to read.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read latest releases and APK signers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/github_probe.py

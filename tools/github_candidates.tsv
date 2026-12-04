@@ -1,0 +1,15 @@
+# id<TAB>owner/repo. Candidate apps that are not on main F-Droid. Probed by the "GitHub release probe" CI job.
+# Guesses from memory: the probe prints what each repository really publishes.
+ironfox	ironfox-oss/IronFox
+cromite	uazo/cromite
+molly	mollyim/mollyim-android
+aves	deckers/aves
+syncthing	Catfriend1/syncthing-android
+obtainium	ImranR98/Obtainium
+mullvad	mullvad/mullvadvpn-app
+signal	signalapp/Signal-Android
+orbot	guardianproject/orbot
+appverifier	soupslurpr/AppVerifier
+transportr	grote/Transportr
+lawnchair	LawnchairLauncher/lawnchair
+cryptomator	cryptomator/android
