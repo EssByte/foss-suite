@@ -1,19 +1,5 @@
 [
   {
-    "id": "fossify-gallery",
-    "name": "Fossify Gallery",
-    "category": "gallery",
-    "license": "GPL-3.0",
-    "summary": "Photo and video gallery.",
-    "packageName": "org.fossify.gallery",
-    "source": {
-      "type": "fdroid",
-      "repo": "fdroid",
-      "packageName": "org.fossify.gallery"
-    },
-    "verified": false
-  },
-  {
     "id": "ente-photos",
     "name": "Ente Photos",
     "category": "gallery",
