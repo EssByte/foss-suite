@@ -12,6 +12,14 @@
 **Foss Suite** is a one-time setup app for a fresh de-Googled Android ROM. Pick a bundle, choose one
 open-source app per category, and Foss Suite downloads and installs them.
 
+## Why this exists
+
+This is a personal project. Every time I put a new custom ROM on a phone, I had to find each open-source
+app, work out where to get it, and install them one by one. It took ages, and I never remembered the
+whole list. Foss Suite is my fix for that: my own curated list, installed in one go, with the downloads
+checked on the way. I'm sharing it in case it saves someone else the same chore. It is built for my own
+setup first, so expect opinionated defaults, and suggestions are welcome.
+
 ## Pick a bundle, then make it yours
 
 <p align="center">

@@ -1,4 +1,4 @@
-Foss Suite is a one-time setup app for a fresh de-Googled Android ROM. Pick a bundle (Base, Privacy, Media or Power user), choose one open-source app per category, and Foss Suite downloads and installs them for you.
+Foss Suite is a one-time setup app for a fresh de-Googled Android ROM. It started as a personal project, to stop finding and installing apps one by one after every ROM flash. Pick a bundle (Base, Privacy, Media or Power user), choose one open-source app per category, and Foss Suite downloads and installs them for you.
 
 <b>What it does</b>
 • Bundles for common setups, with one app chosen per category and alternatives a tap away.
