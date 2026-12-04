@@ -52,6 +52,17 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
+      # Optimised build for judging speed on a phone. Signed with the debug key, not for distribution.
+      - name: Build preview APK
+        run: ./gradlew --no-daemon assemblePreview
+
+      - name: Upload preview APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: foss-suite-preview-apk
+          path: app/build/outputs/apk/preview/*.apk
+          if-no-files-found: error
+
       - name: Upload reports on failure
         if: failure()
         uses: actions/upload-artifact@v4

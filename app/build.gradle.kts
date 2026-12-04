@@ -22,6 +22,14 @@ android {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
+        // For testing speed on a real phone. Same optimisation as release (R8 shrinking, not debuggable),
+        // but signed with the debug key so it installs. Debug builds are much slower in Compose,
+        // so judge scrolling on this one, never on the debug APK. Not for distribution.
+        create("preview") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+        }
     }
 
     compileOptions {

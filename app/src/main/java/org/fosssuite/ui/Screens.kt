@@ -63,6 +63,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -80,6 +81,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -94,7 +96,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
+import org.fosssuite.catalog.SelectionPlanner
 import org.fosssuite.model.AppEntry
+import org.fosssuite.model.Category
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -387,68 +391,44 @@ private fun ReviewScreen(
     // Read the theme's motion specs here: the transition lambda below is not composable.
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    var expanded by rememberSaveable { mutableStateOf<String?>(null) }
+    val appsByCategory = remember(state.catalog) { state.catalog.apps.groupBy { it.category } }
+    val rows = remember(state.catalog, state.selectedBundles) {
+        SelectionPlanner.candidateCategories(state.catalog, state.selectedBundles)
+            .mapNotNull { state.catalog.categoriesById[it] }
+    }
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize().statusBarsPadding(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 120.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item(key = "title") {
                 ScreenHeader(
-                    "Review apps",
-                    "One app per category. Tap the selected one to skip it.",
+                    "Your apps",
+                    "Switch off anything you do not want. Tap a row to see other choices.",
                     onBack,
                 )
             }
-            state.categories.forEach { categoryId ->
-                val category = state.catalog.categoriesById[categoryId] ?: return@forEach
-                val apps = state.catalog.apps.filter { it.category == categoryId }
-                item(key = "h-$categoryId") {
-                    Row(
-                        Modifier.fillMaxWidth().padding(start = 8.dp, top = 20.dp, bottom = 4.dp).animateItem(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        IconBadge(
-                            categoryIcon(categoryId),
-                            MaterialTheme.colorScheme.primaryContainer,
-                            MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Column {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(
-                                    category.name,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                                if (category.core) {
-                                    MiniChip(
-                                        Icons.Rounded.Star,
-                                        "Core",
-                                        MaterialTheme.colorScheme.tertiaryContainer,
-                                        MaterialTheme.colorScheme.onTertiaryContainer,
-                                    )
-                                }
-                            }
-                            if (categoryId in state.rom.ships) {
-                                Text(
-                                    "${state.rom.name} already ships one",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
-                }
-                items(apps, key = { it.id }) { app ->
-                    AppRow(
-                        modifier = Modifier.animateItem(),
-                        app = app,
-                        selected = state.selection[categoryId] == app.id,
-                        installed = app.packageName in state.installedPackages,
-                        onClick = { onChoose(categoryId, app.id) },
-                    )
-                }
+            items(rows, key = { it.id }) { category ->
+                CategoryCard(
+                    category = category,
+                    apps = appsByCategory[category.id].orEmpty(),
+                    selectedId = state.selection[category.id],
+                    installed = state.installedPackages,
+                    shipsNote = if (category.id in state.rom.ships) "${state.rom.name} already ships one" else null,
+                    expanded = expanded == category.id,
+                    onToggleExpanded = { expanded = if (expanded == category.id) null else category.id },
+                    onChoose = { appId -> onChoose(category.id, appId) },
+                )
+            }
+            item(key = "note") {
+                Text(
+                    "These apps have not been tested on a device yet.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 8.dp, top = 8.dp),
+                )
             }
         }
         ExtendedFloatingActionButton(
@@ -552,6 +532,98 @@ private fun AppRow(modifier: Modifier, app: AppEntry, selected: Boolean, install
                     tint = MaterialTheme.colorScheme.outline,
                     modifier = Modifier.size(28.dp),
                 )
+            }
+        }
+    }
+}
+
+/** One category: the app that will be installed, a switch to skip it, and the alternatives when opened. */
+@Composable
+private fun CategoryCard(
+    category: Category,
+    apps: List<AppEntry>,
+    selectedId: String?,
+    installed: Set<String>,
+    shipsNote: String?,
+    expanded: Boolean,
+    onToggleExpanded: () -> Unit,
+    onChoose: (String) -> Unit,
+) {
+    val selected = apps.firstOrNull { it.id == selectedId }
+    Surface(
+        Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        Column {
+            Row(
+                Modifier.fillMaxWidth().clickable(onClick = onToggleExpanded).padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                if (selected != null) {
+                    AppAvatar(selected, selected.packageName in installed)
+                } else {
+                    IconBadge(
+                        categoryIcon(category.id),
+                        MaterialTheme.colorScheme.surfaceContainerHighest,
+                        MaterialTheme.colorScheme.onSurfaceVariant,
+                        size = 48.dp,
+                        iconSize = 24.dp,
+                    )
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        category.name,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(selected?.name ?: "Skipped", style = MaterialTheme.typography.titleMedium)
+                    if (shipsNote != null) {
+                        Text(
+                            shipsNote,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                Switch(
+                    checked = selected != null,
+                    onCheckedChange = { on ->
+                        if (on) apps.firstOrNull()?.let { onChoose(it.id) } else selected?.let { onChoose(it.id) }
+                    },
+                )
+            }
+            AnimatedVisibility(visible = expanded) {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+                    apps.forEach { app ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { if (app.id != selectedId) onChoose(app.id) }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            RadioButton(selected = app.id == selectedId, onClick = null)
+                            Column {
+                                Text(app.name, style = MaterialTheme.typography.titleSmall)
+                                Text(
+                                    app.summary,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Text(
+                                    listOfNotNull(app.license, if (app.packageName in installed) "Already installed" else null)
+                                        .joinToString(" · "),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline,
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
     }
