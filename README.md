@@ -12,9 +12,17 @@
 **Foss Suite** is a one-time setup app for a fresh de-Googled Android ROM. Pick a bundle, choose one
 open-source app per category, and Foss Suite downloads and installs them.
 
+## Pick a bundle, then make it yours
+
+<p align="center">
+  <img src="docs/assets/bundles.svg" alt="The four bundles: Base, Privacy, Media and Power user" width="100%">
+</p>
+
+Each bundle is only a starting selection. Every category has a default and a few alternatives, and you can skip any of them.
+
 ## Features
 
-- **Bundles**: Base, Privacy, Media and Power user, each a starting selection you can change.
+- **Bundles**: Base, Privacy, Media and Power user.
 - **One app per category**: every category has a default and a few alternatives. Skip any category.
 - **ROM-aware**: skips categories your ROM already ships an app for (switch it off to install anyway),
   and apps that are already installed.
@@ -24,6 +32,10 @@ open-source app per category, and Foss Suite downloads and installs them.
 - **Material 3 Expressive** UI with spring motion, shaped icons and wavy progress.
 
 ## How downloads are checked
+
+<p align="center">
+  <img src="docs/assets/trust.svg" alt="Resolve, verify, install" width="100%">
+</p>
 
 | Source | What must match before install |
 |---|---|
@@ -76,7 +88,8 @@ See [docs/RELEASING.md](docs/RELEASING.md).
 | `.../source` | F-Droid and GitHub resolvers and the verifying downloader |
 | `.../install` | `Installer` interface and the `PackageInstaller` backend |
 | `.../ui` | Expressive theme, wizard screens, ViewModel |
-| `tools/` | Catalog validator and the candidate and GitHub probes used by CI |
+| `tools/` | Catalog validator, the candidate and GitHub probes used by CI, and `make_brand_assets.py` (logo and README art) |
+| `docs/assets/` | Logo, banner and README artwork (generated, light and dark aware) |
 | `fastlane/metadata/` | Store listing text and icon for F-Droid |
 
 ## Contributing
