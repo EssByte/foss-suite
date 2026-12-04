@@ -51,6 +51,22 @@ def download(url, dest):
     return h.hexdigest()
 
 
+def find_aapt2():
+    p = shutil.which("aapt2")
+    if p:
+        return p
+    root = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or ""
+    found = sorted(glob.glob(os.path.join(root, "build-tools", "*", "aapt2")))
+    return found[-1] if found else None
+
+
+def package_name(aapt2, apk):
+    if not aapt2:
+        return "unknown"
+    out = subprocess.run([aapt2, "dump", "packagename", apk], capture_output=True, text=True, timeout=60)
+    return out.stdout.strip() or "unknown"
+
+
 def signers(apksigner, apk):
     out = subprocess.run([apksigner, "verify", "--print-certs", apk], capture_output=True, text=True, timeout=120)
     certs = re.findall(r"certificate SHA-256 digest: ([0-9a-f]{64})", out.stdout)
@@ -59,6 +75,7 @@ def signers(apksigner, apk):
 
 def main():
     apksigner = find_apksigner()
+    aapt2 = find_aapt2()
     if not apksigner:
         print("GHPROBE ERROR apksigner not found")
     rows = [l.rstrip("\n").split("\t") for l in open(TSV) if l.strip() and not l.startswith("#")]
@@ -86,7 +103,7 @@ def main():
                 continue
             match = "n/a" if not digest.startswith("sha256:") else ("match" if digest[7:] == actual else "MISMATCH")
             sig, err = signers(apksigner, dest) if apksigner else ([], "no apksigner")
-            print(f"GHPROBE ASSET {ident} {a['name']} size={a['size']} digest={digest or 'none'} digest-check={match} signers={','.join(sig) or 'none'} {err if not sig else ''}".rstrip())
+            print(f"GHPROBE ASSET {ident} {a['name']} size={a['size']} digest={digest or 'none'} digest-check={match} package={package_name(aapt2, dest)} signers={','.join(sig) or 'none'} {err if not sig else ''}".rstrip())
             os.remove(dest)
         print(f"GHPROBE NOTE {ident} other-apks={[a['name'] for a in apks[MAX_APKS_PER_REPO:]][:6]}")
     shutil.rmtree(tmp, ignore_errors=True)
