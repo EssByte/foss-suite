@@ -55,8 +55,11 @@ jobs:
           trap 'rm -f "$KS"' EXIT
           echo "$KEYSTORE_B64" | base64 -d > "$KS"
           mkdir -p dist
+          # --alignment-preserved keeps Gradle's ZIP padding byte for byte. Without it apksigner re-aligns entries,
+          # and F-Droid's copy of our signature no longer matches its own unsigned build.
           "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+            --alignment-preserved true \
             --out "dist/foss-suite-${GITHUB_REF_NAME}.apk" app/build/outputs/apk/release/app-release-unsigned.apk
           "$BT/apksigner" verify --verbose --print-certs "dist/foss-suite-${GITHUB_REF_NAME}.apk"
           (cd dist && sha256sum "foss-suite-${GITHUB_REF_NAME}.apk" > "foss-suite-${GITHUB_REF_NAME}.apk.sha256")

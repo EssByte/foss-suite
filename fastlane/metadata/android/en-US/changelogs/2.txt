@@ -1,0 +1,1 @@
+Release signing now keeps the APK's ZIP alignment, so F-Droid can rebuild the app and verify it matches the signed release. No changes to the app itself.
