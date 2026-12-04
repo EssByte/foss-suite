@@ -12,19 +12,5 @@
       "packageName": "app.organicmaps"
     },
     "verified": false
-  },
-  {
-    "id": "osmand",
-    "name": "OsmAnd~",
-    "category": "maps",
-    "license": "GPL-3.0",
-    "summary": "Offline maps with advanced routing.",
-    "packageName": "net.osmand.plus",
-    "source": {
-      "type": "fdroid",
-      "repo": "fdroid",
-      "packageName": "net.osmand.plus"
-    },
-    "verified": false
   }
 ]

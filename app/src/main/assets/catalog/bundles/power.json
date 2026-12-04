@@ -4,7 +4,6 @@
   "description": "Sync and alternate stores and maps.",
   "apps": [
     "syncthing",
-    "aurora",
-    "osmand"
+    "aurora"
   ]
 }
