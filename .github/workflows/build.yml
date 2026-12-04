@@ -1,9 +1,21 @@
 name: Build
 
+# Docs-only changes (README, markdown, artwork, store listing text) do not need a build.
+# workflow_dispatch still lets you run it by hand.
 on:
   push:
     branches: ["**"]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "fastlane/**"
+      - "LICENSE"
   pull_request:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "fastlane/**"
+      - "LICENSE"
   workflow_dispatch:
 
 permissions:
